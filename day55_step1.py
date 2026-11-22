@@ -17,3 +17,23 @@ for t in text:
     if t.strip():
         ok.append(t)
 print("\n".join(ok))##join(ok)把列表里的黏起来一起输出
+d={"页":21,"文字":"\n".join(ok)}
+print(d)
+u=0
+while u<=201:
+    jk=[]
+    s=p.slides[u]
+    for sh in s.shapes:
+        if sh.has_text_frame:
+            jk.append(sh.text_frame.text)
+    for t in jk:
+        print(repr(t))
+
+    hk=[]
+    for t in jk:
+        if t.strip():
+            hk.append(t)
+    d=("\n".join(hk))
+    p={"页":u,"文字":d}
+    print(t)
+
