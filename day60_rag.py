@@ -36,7 +36,7 @@ for i in range(len(V)):
 sc.sort(reverse=True)
 
 zh = ""
-for s, i in sc[:3]:
+for s, i in sc[:5]:
     print("挑中", f"第{d[i]['页']}页", d[i]["文字"].replace("\n", " "))
     zh = zh + d[i]["文字"] + "\n"
 
