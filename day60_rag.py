@@ -44,9 +44,16 @@ r = requests.post(
     "https://open.bigmodel.cn/api/paas/v4/chat/completions",
     headers={"Authorization": "Bearer " + API_KEY},
     json={"model": "glm-4-flash", "messages": [{"role": "user", "content":
-          "只根据下面的资料回答，资料里没有就说不知道，不要自己补充。\n\n资料：\n" + zh + "\n\n问题：" + q}]},
+          "只根据下面的资料回答，资料里没有就说不知道，不要自己补充。按资料的原句回答，不要改动标点符号\n\n资料：\n" + zh + "\n\n问题：" + q}]},
     timeout=90,
 )
-
+hao=""
 print("----- 模型回答 -----")
-print(r.json()["choices"][0]["message"]["content"])
+a=r.json()["choices"][0]["message"]["content"]
+print(a)
+for ju in a.split("。"):
+    if ju and ju.strip() not in zh:
+        print(ju,"资料里面没有")
+    else:
+        hao=hao + ju +"。"
+print(hao)
